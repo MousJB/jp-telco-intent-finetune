@@ -1,0 +1,10 @@
+# install with: pip install --no-cache-dir -r requirements-train.txt
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+transformers
+datasets
+accelerate
+scikit-learn
+python-dotenv
+fugashi
+unidic-lite

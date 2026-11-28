@@ -1,0 +1,8 @@
+base=tohoku-nlp/bert-base-japanese-v3
+device=NVIDIA GeForce GTX 1650
+examples=500
+batch=16
+epochs=3
+fp16=True
+train_seconds=91
+peak_vram_mb=2170
