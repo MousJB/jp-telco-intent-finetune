@@ -1,0 +1,10 @@
+.env
+.venv*
+models/
+__pycache__/
+*.pyc
+.hf-cache/
+web/node_modules/
+web/.next/
+web/out/
+.vercel
