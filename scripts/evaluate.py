@@ -21,9 +21,11 @@ import cost_tracker  # noqa: E402
 from common import DATA, LABELS, REPORTS, ROOT, read_jsonl, write_jsonl  # noqa: E402
 from llm import LLMError, chat  # noqa: E402
 
-LLMS = {"qwen": "qwen/qwen3.7-flash", "deepseek": "deepseek/deepseek-v4-flash"}
+LLMS = {"qwen": "qwen/qwen3.7-flash", "deepseek": "deepseek/deepseek-v4-flash",
+        "gpt": "openai/gpt-6-luna"}
 NAMES = {"baseline": "TF-IDF + LogReg", "bert": "BERT fine-tuned",
-         "qwen": "Qwen3.7 Flash (few-shot)", "deepseek": "DeepSeek V4 Flash (few-shot)"}
+         "qwen": "Qwen3.7 Flash (few-shot)", "deepseek": "DeepSeek V4 Flash (few-shot)",
+         "gpt": "GPT-6 Luna (few-shot)"}
 SPLITS = ("test", "test_manual")
 JPY_PER_USD = 150.0  # fixed assumption, change here
 INVALID = "(invalid)"

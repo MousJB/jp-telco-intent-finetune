@@ -1,6 +1,6 @@
 > 携帯電話会社への問い合わせを8カテゴリに自動分類するプロジェクトです。
-> TF-IDF、日本語BERTのファインチューニング、LLM 2モデル(few-shot)を、精度・コスト・応答速度で比較しました。
-> 合成データ100件では、BERT(96%)はQwen(97%)とほぼ同等の精度で、応答は約100倍高速でした。
+> TF-IDF、日本語BERTのファインチューニング、LLM 3モデル(few-shot)を、精度・コスト・応答速度で比較しました。
+> 合成データ100件では、BERT(96%)はGPT-6 Luna(98%)やQwen(97%)とほぼ同等の精度で、応答は約100倍高速でした。
 
 # Japanese telco intent classification: small model or LLM?
 
@@ -19,6 +19,9 @@ Routing mobile-carrier support messages into 8 categories: 料金プラン変更
 | BERT fine-tuned (GTX 1650) | 96.0% | 0.960 | ¥0 | 14 ms | 21 ms |
 | Qwen3.7 Flash, few-shot | 97.0% | 0.971 | ¥0.93 | 1.55 s | 1.96 s |
 | DeepSeek V4 Flash, few-shot | 91.0% | 0.910 | ¥2.72 | 1.91 s | 5.12 s |
+| GPT-6 Luna, few-shot | 98.0% | 0.980 | ¥4.28 | 1.55 s | 1.80 s |
+
+GPT-6 Luna (`openai/gpt-6-luna`, reasoning off) was added on 2026-11-29; the other rows were run the day before.
 
 Local models have no per-call fee; hardware and electricity are not counted. LLM cost is what
 OpenRouter billed, at 150 JPY/USD. LLM latency is sequential and includes the network from France.
@@ -26,10 +29,10 @@ Per-category F1, confusion matrices and five commented errors: [reports/results.
 
 ### What this says
 
-- **Accuracy does not separate BERT, Qwen and the baseline.** With n=100, one message is one point.
-- **Latency does.** The fine-tuned BERT answers about 100 times faster than either LLM.
+- **Accuracy does not separate GPT, Qwen, BERT and the baseline.** With n=100, one message is one point.
+- **Latency does.** The fine-tuned BERT answers about 100 times faster than any of the LLMs.
 - **Cost matters less than expected.** At ¥0.93 per 1,000 messages, a million messages cost under
-  ¥1,000 with Qwen. A small model is worth it for latency, data staying in-house and a frozen,
+  ¥1,000 with Qwen, and about ¥4,300 with GPT, the most expensive and highest scoring model here. A small model is worth it for latency, data staying in-house and a frozen,
   reproducible version more than for the API bill.
 - **A general LLM wins when** there is no labelled data yet or categories change often.
 - **Try the baseline first.** 94% with no GPU is the bar anything bigger has to clear.
@@ -46,7 +49,7 @@ Per-category F1, confusion matrices and five commented errors: [reports/results.
 - **LLMs:** one training example per category, answer limited to the category name, reasoning off.
 - **Manual test set:** `data/test_manual.jsonl` is reserved for 30 hand-written messages and is
   reported separately. **It is empty for now.**
-- **Bias control:** the generator belongs to a different model family from both evaluated LLMs;
+- **Bias control:** the generator belongs to a different model family from all three evaluated LLMs;
   few-shot examples come from the training set only; no setting was tuned on the test set.
 
 ### Limitations
@@ -93,4 +96,4 @@ Then run `finetune_bert.py --predict-only` and `evaluate.py`. Only new messages 
 APIs. `--predict-only` also re-measures BERT latency on whatever hardware runs it.
 
 Every API call is logged in [reports/costs.jsonl](reports/costs.jsonl). The whole project cost
-about $0.014, including a first generator whose output was discarded.
+about $0.017, including a first generator whose output was discarded.
