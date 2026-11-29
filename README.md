@@ -24,7 +24,7 @@ Routing mobile-carrier support messages into 8 categories: 料金プラン変更
 GPT-6 Luna (`openai/gpt-6-luna`, reasoning off) was added on 2026-11-29; the other rows were run the day before.
 
 Local models have no per-call fee; hardware and electricity are not counted. LLM cost is what
-OpenRouter billed, at 150 JPY/USD. LLM latency is sequential and includes the network from France.
+OpenRouter billed, at 150 JPY/USD. LLM latency is sequential and includes the network from Japan.
 Per-category F1, confusion matrices and five commented errors: [reports/results.md](reports/results.md).
 
 ### What this says
