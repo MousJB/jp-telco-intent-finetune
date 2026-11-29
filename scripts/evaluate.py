@@ -156,7 +156,7 @@ def markdown(results):
     lines += ["## How to read cost and latency", "",
               f"- LLM cost is the amount billed by OpenRouter, converted at {JPY_PER_USD:.0f} JPY/USD.",
               "- Local models have no per-call fee; hardware and electricity are not included.",
-              "- LLM latency is measured sequentially from a machine in France and includes the network.",
+              "- LLM latency is measured sequentially from a machine in Japan and includes the network.",
               "- Local latency is one message at a time (BERT on a GTX 1650 with weights saved in fp16 and run in fp32, baseline on CPU).", ""]
     analysis = REPORTS / "error_analysis.md"
     if analysis.exists():

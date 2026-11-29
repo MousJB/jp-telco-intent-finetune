@@ -72,7 +72,7 @@ export default function Page() {
       </div>
       <p className="note">
         n = {res[keys[0]].n}. Local models have no per-call fee (hardware not included). LLM latency
-        includes the network, measured from France.
+        includes the network, measured from Japan.
       </p>
 
       <h2>Test messages</h2>
