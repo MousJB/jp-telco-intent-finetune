@@ -71,8 +71,9 @@ export default function Page() {
         </table>
       </div>
       <p className="note">
-        n = {res[keys[0]].n}. Local models have no per-call fee (hardware not included). LLM latency
-        includes the network, measured from Japan.
+        n = {res[keys[0]].n}. Local models have no per-call fee (hardware not included). LLM latency was
+        measured sequentially (one request after another), end to end through the OpenRouter API,
+        from Japan, network included.
       </p>
 
       <h2>Test messages</h2>
